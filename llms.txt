@@ -1,0 +1,18 @@
+# TY 2026 W-2 Audit
+
+MCP 2026-07-28 · w2-obbba-mcp · local staging · no tax filing
+Product: https://buy.polar.sh/polar_cl_OKqtpKZTQT5T0zOWenEMhztfdBYkpKKdfVqDt41tbuN
+Universal Credits: https://buy.polar.sh/polar_cl_zbL53gEC4vHoRGPMyZHFSsbfxhgFCxMXbfyaP4KY2Hv
+
+> **Not Legal, Tax, Accounting, or Medical Advice.** This software is a deterministic technical validation, formatting, and public-reference lookup utility provided strictly "as is" for informational and internal engineering workflows. It is **not** a substitute for the advice of a licensed attorney, Certified Public Accountant (CPA), Enrolled Agent (EA), or licensed healthcare professional (Tex. Gov't Code § 81.101(c)). It does **not** prepare, sign, or electronically submit tax returns, legal filings, or insurance claims, and does **not** issue CPA audit, review, or attestation opinions. Verify all outputs against current official federal and state agency publications prior to reliance or filing.
+
+> **No E-Filing / No Tax Guidance / Filing-Year Verification.** Rule tables reflect published statutory snapshots as of the labeled effective date and may lag subsequent agency guidance, IRS technical corrections, or state portal updates. State statutory rounding rules apply (e.g., Minnesota Paid Leave rounds the federal SSA OASDI taxable maximum to the nearest $1,000 under Minn. Stat. § 268B.01, subd. 43: $185,000 for 2026; $192,000 for 2027). Outputs labeled "workpaper" are unattested calculation summaries for human reviewer inspection only. **Do not enter raw SSNs, full TINs, or unmasked employee names into any hosted/HTTP endpoint.**
+
+## Tools
+- w2_calc_flsa_overtime_tt — Compute weekly FLSA premium from hours and rate or straight wages. (Free)
+- w2_lookup_ttoc_14b — Search by code or occupation. Up to three matches. (Free)
+- w2_validate_tips_tp — Reconcile voluntary tips with TP and comma-separated Box 14b codes. (Free)
+- w2_validate_trump_account_ta — Check employer limits and ISO contribution date. (Free)
+- w2_preflight_single — Check one de-identified W-2. (Free)
+- w2_audit_batch_csv — Audit inline payroll CSV with a header row. (Paid)
+- w2_reconcile_w3_workpaper — Compare W-2 totals against a W-3 transmittal and return variances. (Paid)

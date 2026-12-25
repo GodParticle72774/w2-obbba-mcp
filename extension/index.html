@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W-2 OBBBA 2026 · Audit &amp; TTOC Suite</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <strong class="brand"><img alt="" src="icons/48.png">W-2 OBBBA 2026</strong>
+  <nav>
+    <button data-page="calc" class="active">Single-Worker Audit</button>
+    <button data-page="ttoc">71 TTOC Lookup</button>
+    <button data-page="batch">Batch CSV &amp; Workpaper</button>
+  </nav>
+  <button id="license" class="mint">Unlock Pro ↗</button>
+  <button id="expand">Open workspace ↗</button>
+</div></header>
+
+<main class="wrap">
+  <section id="calc">
+    <div class="heading">
+      <div><small>P.L. 119-21 &nbsp; / &nbsp; TD 10044 &nbsp; / &nbsp; DUE FEB 1, 2027</small><h1>2026 W-2 Single-Worker Audit</h1></div>
+      <div class="actions">
+        <button id="example">Load example</button>
+        <button id="clear">Reset</button>
+      </div>
+    </div>
+    <div class="columns">
+      <form id="inputs" class="card">
+        <div class="row"><h2>Box 12 Code TT · FLSA Sec. 7 Overtime</h2><span class="chip">Exact Decimal</span></div>
+        <div class="grid">
+          <label>Total weekly hours<input name="total_hours" type="number" min="0" step="any" placeholder="50"></label>
+          <label>Base hourly rate ($)<input name="base_hourly_rate" type="number" min="0" step="any" placeholder="20.00"></label>
+          <label>Non-discretionary bonus ($)<input name="nondiscretionary_bonus" type="number" min="0" step="any" placeholder="100.00"></label>
+          <label>Discretionary bonus ($)<input name="discretionary_bonus" type="number" min="0" step="any" placeholder="0.00"></label>
+          <label>State/union-only OT hrs<input name="state_only_daily_ot_hours" type="number" min="0" step="any" placeholder="0"></label>
+          <label>Prior YTD Code TT ($)<input name="ytd_prior_code_tt" type="number" min="0" step="any" placeholder="0.00"></label>
+          <label class="wide check"><input name="is_flsa_exempt" type="checkbox">Worker is FLSA-exempt (ineligible for Code TT)</label>
+        </div>
+
+        <div class="rule"></div>
+        <div class="row"><h2>Box 12 Code TP &amp; Box 14b · Tips &amp; TTOCs</h2><span class="chip">TD 10044</span></div>
+        <div class="grid">
+          <label>Voluntary cash tips ($)<input name="cash_tips" type="number" min="0" step="any" placeholder="1200.00"></label>
+          <label>Voluntary charged tips ($)<input name="charged_tips" type="number" min="0" step="any" placeholder="3800.00"></label>
+          <label>Tip-pool received ($)<input name="tip_pool_received" type="number" min="0" step="any" placeholder="500.00"></label>
+          <label>Mandatory service charges ($)<input name="mandatory_service_charges" type="number" min="0" step="any" placeholder="0.00"></label>
+          <label>Box 14b TTOC codes (max 2)<input name="box_14b" placeholder="101, 102" maxlength="20"></label>
+          <label>Box 14a Other<input name="box_14a" placeholder="CA SDI 540.00" maxlength="60"></label>
+          <label class="wide check"><input name="has_nonqualifying_occupation_tips" type="checkbox">Tips received in a nonqualifying occupation (requires 000)</label>
+        </div>
+
+        <div class="rule"></div>
+        <div class="row"><h2>Box 12 Code TA &amp; Pre-Flight Checks</h2><span class="chip">Sec. 128</span></div>
+        <div class="grid">
+          <label>Code TA Trump acct ($)<input name="box_12_ta" type="number" min="0" step="any" placeholder="0.00"></label>
+          <label>Code TA contrib date<input name="trump_account_contrib_date" type="date"></label>
+          <label>Box 1 wages ($)<input name="box_1_wages" type="number" min="0" step="any" placeholder="58000.00"></label>
+          <label>Box 2 fed tax withheld ($)<input name="box_2_fed_withheld" type="number" min="0" step="any" placeholder="5200.00"></label>
+          <label>Other Box 12 (e.g. D:4000;W:1200)<input name="box_12_other" placeholder="D:3500;DD:6400"></label>
+          <label>Filing method
+            <select name="filing_method">
+              <option value="paper">Paper / Online Copy A (4-item Box 12 max)</option>
+              <option value="electronic">Electronic EFW2 (&gt;4 items allowed)</option>
+            </select>
+          </label>
+        </div>
+      </form>
+
+      <div aria-live="polite">
+        <article class="hero">
+          <div class="row"><small>2026 FORM W-2 BOX 12 &amp; 14B SUMMARY</small><span id="statusBadge" class="chip">Ready</span></div>
+          <div class="kpis">
+            <div class="kpi"><span>Code TT</span><strong id="outTt">$0.00</strong></div>
+            <div class="kpi"><span>Code TP</span><strong id="outTp">$0.00</strong></div>
+            <div class="kpi"><span>Code TA</span><strong id="outTa">$0.00</strong></div>
+          </div>
+          <div class="subline" id="rateLine">Regular rate: $0.0000/hr · FLSA OT hrs: 0 · Box 14b: —</div>
+          <div class="subline" id="stripLine">Stripped non-FLSA OT: $0.00 · Rejected service charges: $0.00</div>
+        </article>
+
+        <article class="card mt14">
+          <div class="row"><h2>Pre-Flight Compliance Findings</h2><span id="findingCounts" class="chip">0 issues</span></div>
+          <div id="singleFindings" class="list"></div>
+        </article>
+
+        <button id="goBatch" class="banner" type="button">Preview multi-employee Batch CSV Check &amp; Pre-Flight Workpaper <b>→</b></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="ttoc" hidden>
+    <div class="heading">
+      <div><small>TD 10044 · 91 FR 19026 · 26 CFR § 1.224-1</small><h1>Treasury Tipped Occupation Codes (71 + 000)</h1></div>
+      <span id="ttocCount" class="chip">72 codes</span>
+    </div>
+    <div class="card">
+      <div class="grid mt0">
+        <label>Search code, title, example, or SOC<input id="ttocSearch" placeholder="e.g. 101, barista, valet, florist, 000"></label>
+        <label>Filter by Treasury category
+          <select id="ttocCategory"><option value="">All 8 Treasury categories (+ 000)</option></select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Code</th><th>Occupation Title</th><th>Category</th><th>Illustrative Examples</th><th>SOC</th><th>Action</th></tr></thead>
+          <tbody id="ttocRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="batch" hidden>
+    <div class="heading">
+      <div><small id="batchTag">SAMPLE PREVIEW / FICTIONAL DATA</small><h1>Batch CSV Auditor &amp; Form W-3 Tie-Out</h1></div>
+      <div class="actions">
+        <button id="printWorkpaper">Print / Save Pre-Flight PDF</button>
+        <button id="exportCsv" class="solid">Export Exception CSV</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="controls wrap-flex">
+        <label class="ctrl-grow">Upload 2026 Payroll CSV (Pro)<input id="csvFile" type="file" accept=".csv,text/csv"></label>
+        <label class="ctrl-med">Filing method
+          <select id="batchMethod">
+            <option value="paper">Paper / Online Copy A (4-item max)</option>
+            <option value="electronic">Electronic EFW2</option>
+          </select>
+        </label>
+        <label class="ctrl-sm">W-3 Box 1 Expected ($)<input id="w3Box1" type="number" step="any" placeholder="Optional tie-out"></label>
+        <button id="loadSampleBatch" type="button" class="mt18">Load 5-Row Sample</button>
+      </div>
+      <div id="batchSummary" class="kpis mt14"></div>
+      <div id="w3TableWrap" class="table-wrap table-short"></div>
+      <h2 class="mt12">Box 12 / Box 14b Exception Report</h2>
+      <div id="batchExceptions" class="table-wrap"></div>
+    </div>
+    <div id="pitch" class="row">
+      <div><h2>Audit full multi-employee payroll batches locally</h2>Zero-egress CSV batch auditing, W-3 reconciliation, exception CSV exports, and printable internal pre-flight workpapers (unattested calculation summaries for reviewer inspection).</div>
+      <button class="mint" id="buy">Unlock Pro · $49 ↗</button>
+    </div>
+  </section>
+
+  <section id="legalDisclaimers" class="card mt14 fine" aria-label="Legal and compliance disclaimers">
+    <p><strong>Not Legal, Tax, Accounting, or Medical Advice.</strong> This software is a deterministic technical validation, formatting, and public-reference lookup utility provided strictly "as is" for informational and internal engineering workflows. It is <strong>not</strong> a substitute for the advice of a licensed attorney, Certified Public Accountant (CPA), Enrolled Agent (EA), or licensed healthcare professional (Tex. Gov't Code § 81.101(c)). It does <strong>not</strong> prepare, sign, or electronically submit tax returns, legal filings, or insurance claims, and does <strong>not</strong> issue CPA audit, review, or attestation opinions. Verify all outputs against current official federal and state agency publications prior to reliance or filing.</p>
+    <p><strong>No E-Filing / No Tax Guidance / Filing-Year Verification.</strong> Rule tables reflect published statutory snapshots as of the labeled effective date and may lag subsequent agency guidance, IRS technical corrections, or state portal updates. State statutory rounding rules apply (e.g., Minnesota Paid Leave rounds the federal SSA OASDI taxable maximum to the nearest $1,000 under Minn. Stat. § 268B.01, subd. 43: $185,000 for 2026; $192,000 for 2027). Outputs labeled "workpaper" are unattested calculation summaries for human reviewer inspection only. <strong>Do not enter raw SSNs, full TINs, or unmasked employee names into any hosted/HTTP endpoint.</strong></p>
+  </section>
+
+  <footer>
+    <span>Zero-egress payroll processing · Employee data never leaves your browser</span>
+    <button id="help" type="button">Statutory notes &amp; privacy</button>
+  </footer>
+</main>
+
+<dialog id="dialog">
+  <div class="row"><h2 id="title"></h2><button id="close" aria-label="Close">×</button></div>
+  <div id="body"></div>
+</dialog>
+
+<template id="pro">
+  <p>One-time license ($49) via Polar. Unlock unlimited multi-employee 2026 W-2 CSV batch auditing, Box 12/14b exception reports, CSV exports, and printable internal pre-flight workpapers (unattested calculation summaries).</p>
+  <a class="solid" id="checkout" rel="noopener noreferrer" target="_blank">Get Pro ($49 one-time) ↗</a>
+  <div class="rule"></div>
+  <label>Already purchased? Enter your Polar license key<input id="key" type="password" autocomplete="off" spellcheck="false"></label>
+  <p>Validation sends only your license key and fixed product identifiers to Polar (api.polar.sh). Your payroll CSVs never leave this browser.</p>
+  <button id="activate" class="solid" type="button">Validate license</button>
+</template>
+
+<template id="guide">
+  <h3>2026 Statutory Basis (P.L. 119-21 &amp; TD 10044)</h3>
+  <p><strong>Code TT:</strong> FLSA Section 7 half-time overtime premium only. Non-discretionary bonuses recalculate the regular rate; discretionary bonuses are excluded; state-only daily and union-only overtime are stripped. Schedule 1-A caps: $12,500 Single / $25,000 MFJ.</p>
+  <p><strong>Code TP &amp; Box 14b:</strong> Voluntary cash, charged, and tip-pool totals only (mandatory service charges rejected). Requires 1 or 2 of the 71 official TD 10044 codes in Box 14b, with code 000 mandatory if any tips come from a nonqualifying occupation.</p>
+  <p><strong>Code TA &amp; Thresholds:</strong> IRC Section 128 Trump account employer contributions start July 4, 2026 ($2,500/yr employer cap). No-withholding wage threshold raised to $2,000. Copy A paper limit is 4 Box 12 items.</p>
+  <h3>Privacy &amp; Zero Egress</h3>
+  <p>All calculations, CSV parsing, exception reports, and pre-flight PDF workpapers run 100% locally in your browser. Only optional Pro license validation contacts https://api.polar.sh, and the raw license key is never saved.</p>
+  <h3>Legal &amp; Compliance Disclaimers</h3>
+  <p><strong>Not Legal, Tax, Accounting, or Medical Advice.</strong> This software is a deterministic technical validation, formatting, and public-reference lookup utility provided strictly "as is" for informational and internal engineering workflows. It is <strong>not</strong> a substitute for the advice of a licensed attorney, Certified Public Accountant (CPA), Enrolled Agent (EA), or licensed healthcare professional (Tex. Gov't Code § 81.101(c)). It does <strong>not</strong> prepare, sign, or electronically submit tax returns, legal filings, or insurance claims, and does <strong>not</strong> issue CPA audit, review, or attestation opinions. Verify all outputs against current official federal and state agency publications prior to reliance or filing.</p>
+  <p><strong>No E-Filing / No Tax Guidance / Filing-Year Verification.</strong> Rule tables reflect published statutory snapshots as of the labeled effective date and may lag subsequent agency guidance, IRS technical corrections, or state portal updates. State statutory rounding rules apply (e.g., Minnesota Paid Leave rounds the federal SSA OASDI taxable maximum to the nearest $1,000 under Minn. Stat. § 268B.01, subd. 43: $185,000 for 2026; $192,000 for 2027). Outputs labeled "workpaper" are unattested calculation summaries for human reviewer inspection only. <strong>Do not enter raw SSNs, full TINs, or unmasked employee names into any hosted/HTTP endpoint.</strong></p>
+</template>
+</body>
+</html>

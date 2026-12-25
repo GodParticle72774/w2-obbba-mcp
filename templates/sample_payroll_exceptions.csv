@@ -1,0 +1,6 @@
+employee_id,box_1_wages,box_2_fed_withheld,box_3_ss_wages,box_4_ss_tax,box_5_medicare_wages,box_6_medicare_tax,box_7_ss_tips,box_12_tt,box_12_tp,box_12_ta,box_12_other,box_14a,box_14b,trump_account_contrib_date,cash_tips,charged_tips,tip_pool_received,mandatory_service_charges,has_nonqualifying_occupation_tips,is_flsa_exempt
+EMP-2001,72000.00,8400.00,72000.00,4464.00,72000.00,1044.00,0.00,14200.00,0.00,2800.00,D:4000.00;DD:8200.00;W:1500.00,SDI 610.00,,2026-06-15,0.00,0.00,0.00,0.00,false,false
+EMP-2002,34000.00,2200.00,26000.00,1612.00,34000.00,493.00,8000.00,0.00,8500.00,0.00,,TTOC 101,"101,102",,1500.00,5000.00,1500.00,500.00,true,false
+EMP-2003,1450.00,0.00,1450.00,0.00,1450.00,0.00,0.00,0.00,0.00,0.00,,,000,,0.00,0.00,0.00,0.00,false,false
+EMP-2004,95000.00,14000.00,95000.00,5890.00,95000.00,1377.50,0.00,3200.00,0.00,0.00,D:12000.00,,,,0.00,0.00,0.00,0.00,false,true
+EMP-2005,42000.00,4100.00,36000.00,2232.00,42000.00,609.00,6000.00,0.00,6000.00,0.00,,,"101,102,104",,2000.00,4000.00,0.00,0.00,false,false

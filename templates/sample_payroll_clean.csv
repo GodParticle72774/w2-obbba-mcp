@@ -1,0 +1,4 @@
+employee_id,box_1_wages,box_2_fed_withheld,box_3_ss_wages,box_4_ss_tax,box_5_medicare_wages,box_6_medicare_tax,box_7_ss_tips,box_12_tt,box_12_tp,box_12_ta,box_12_other,box_14a,box_14b,trump_account_contrib_date,cash_tips,charged_tips,tip_pool_received,mandatory_service_charges,has_nonqualifying_occupation_tips
+EMP-1001,64200.00,7420.00,64200.00,3980.40,64200.00,930.90,0.00,4850.00,0.00,2000.00,D:3500.00,CA SDI 577.80,,2026-08-15,0.00,0.00,0.00,0.00,false
+EMP-1002,38900.00,3110.00,29400.00,1822.80,38900.00,564.05,9500.00,1240.50,9500.00,0.00,DD:6400.00,Uniform 120.00,"101,102",,1800.00,6200.00,1500.00,0.00,false
+EMP-1003,51200.00,5200.00,47200.00,2926.40,51200.00,742.40,4000.00,0.00,4000.00,1500.00,W:1800.00,Union Dues 480.00,"102,000",2026-07-04,1200.00,2800.00,0.00,0.00,true

@@ -1,0 +1,72 @@
+name: "2026 W-2 OBBBA Audit Gate"
+author: "GodParticle"
+description: "Validate 2026 IRS W-2/W-3 OBBBA Code TT overtime, Code TP tips, 71 TTOC Box 14b codes, and Code TA rules with SARIF."
+branding:
+  icon: "check-square"
+  color: "green"
+inputs:
+  payroll-csv:
+    description: "Path to the 2026 W-2 payroll CSV file to audit."
+    required: true
+  w3-json:
+    description: "Optional path to Form W-3 transmittal totals JSON for reconciliation."
+    required: false
+    default: ""
+  filing-method:
+    description: "Filing method: paper or electronic (enforces 4-item Box 12 Copy A limit on paper)."
+    required: false
+    default: "paper"
+  sarif-out:
+    description: "Optional path to write SARIF 2.1.0 audit findings."
+    required: false
+    default: "w2-obbba-audit.sarif"
+  json-out:
+    description: "Optional path to write structured JSON audit report."
+    required: false
+    default: ""
+  fail-on-error:
+    description: "Exit non-zero if any error-level findings are detected."
+    required: false
+    default: "true"
+outputs:
+  error-count:
+    description: "Number of error-level findings."
+    value: ${{ steps.audit.outputs.error_count }}
+  warning-count:
+    description: "Number of warning-level findings."
+    value: ${{ steps.audit.outputs.warning_count }}
+  sarif-path:
+    description: "Path to the generated SARIF 2.1.0 report."
+    value: ${{ steps.audit.outputs.sarif_path }}
+runs:
+  using: "composite"
+  steps:
+    - name: Run 2026 W-2 OBBBA Audit
+      id: audit
+      shell: bash
+      env:
+        PAYROLL: ${{ inputs.payroll-csv }}
+        METHOD: ${{ inputs.filing-method }}
+        SARIF: ${{ inputs.sarif-out }}
+        REPORT: ${{ inputs.json-out }}
+        W3: ${{ inputs.w3-json }}
+        FAIL_ON_ERROR: ${{ inputs.fail-on-error }}
+      run: |
+        set -euo pipefail
+        export PYTHONPATH="$GITHUB_ACTION_PATH/src"
+        if [[ -d "$GITHUB_ACTION_PATH/python/src/w2_obbba_2026" ]]; then
+          export PYTHONPATH="$GITHUB_ACTION_PATH/python/src"
+        fi
+        [[ "$SARIF" != *$'\n'* && "$SARIF" != *$'\r'* ]] || exit 2
+        args=(audit "$PAYROLL" --filing-method "$METHOD" --sarif-out "$SARIF" --no-fail-on-error)
+        if [[ -n "$W3" ]]; then args+=(--w3-json "$W3"); fi
+        if [[ -n "$REPORT" ]]; then args+=(--json-out "$REPORT"); fi
+        python -m w2_obbba_2026 "${args[@]}" | python -c '
+        import json, os, sys
+        report = json.load(sys.stdin)
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as out:
+            print("error-count", report["error_count"])
+            print("error_count=" + str(report["error_count"]), file=out)
+            print("warning_count=" + str(report["warning_count"]), file=out)
+            print("sarif_path=" + os.environ["SARIF"], file=out)
+        sys.exit(2 if report["error_count"] and os.environ["FAIL_ON_ERROR"] == "true" else 0)'

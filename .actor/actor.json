@@ -1,0 +1,11 @@
+{
+  "actorSpecification": 1,
+  "name": "w2-obbba-mcp",
+  "title": "TY 2026 W-2 Audit",
+  "version": "1.0",
+  "actorPermissionLevel": "LIMITED_PERMISSIONS",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "webServerSchema": "../openapi.json",
+  "dockerfile": "./Dockerfile"
+}

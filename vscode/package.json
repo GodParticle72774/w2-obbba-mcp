@@ -1,0 +1,25 @@
+{
+  "name": "w2-obbba-mcp",
+  "version": "1.0.0",
+  "displayName": "TY 2026 W-2 Audit",
+  "publisher": "GodParticle",
+  "description": "Register the local w2-obbba-mcp MCP server.",
+  "engines": {
+    "vscode": "^1.102.0"
+  },
+  "license": "MIT",
+  "main": "./provider.js",
+  "gpCommand": "w2-obbba-mcp",
+  "gpEnvPrefix": "W2_OBBBA",
+  "activationEvents": [
+    "onMcpServerDefinitionProvider:w2-obbba-mcp"
+  ],
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "w2-obbba-mcp",
+        "label": "TY 2026 W-2 Audit"
+      }
+    ]
+  }
+}

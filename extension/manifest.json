@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "W-2 OBBBA 2026 – Audit & TTOC Suite",
+  "version": "1.0.0",
+  "description": "Check 2026 W-2/W-3 overtime, tips, Box 14b codes and Trump account contributions locally. Pro adds CSV and CPA reports.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://api.polar.sh/*"],
+  "action": {
+    "default_title": "W-2 OBBBA 2026 Audit Suite",
+    "default_popup": "index.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; connect-src https://api.polar.sh; base-uri 'none'; form-action 'none'; frame-src 'none'"
+  }
+}

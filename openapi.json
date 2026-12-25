@@ -1,0 +1,3835 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "TY 2026 W-2 Audit",
+    "version": "1.0.1"
+  },
+  "paths": {
+    "/mcp": {
+      "post": {
+        "operationId": "mcp",
+        "summary": "Stateless MCP JSON-RPC",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC response"
+          },
+          "202": {
+            "description": "Accepted"
+          }
+        }
+      }
+    },
+    "/tools/w2_calc_flsa_overtime_tt": {
+      "post": {
+        "operationId": "w2_calc_flsa_overtime_tt",
+        "summary": "Compute weekly FLSA premium from hours and rate or straight wages. (Free)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "total_hours": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "base_hourly_rate": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "straight_time_wages": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "nondiscretionary_bonus": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "discretionary_bonus": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "flsa_threshold_hours": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "state_only_daily_ot_hours": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "union_only_ot_hours": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "double_time_hours": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "gross_overtime_paid": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "ytd_prior_code_tt": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "is_flsa_exempt": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "total_hours"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Upgrade required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Billing unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/w2_lookup_ttoc_14b": {
+      "post": {
+        "operationId": "w2_lookup_ttoc_14b",
+        "summary": "Search by code or occupation. Up to three matches. (Free)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "maxLength": 256
+                  }
+                },
+                "required": [
+                  "query"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Upgrade required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Billing unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/w2_validate_tips_tp": {
+      "post": {
+        "operationId": "w2_validate_tips_tp",
+        "summary": "Reconcile voluntary tips with TP and comma-separated Box 14b codes. (Free)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "cash_tips": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "charged_tips": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "tip_pool_received": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "mandatory_service_charges": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "nonqualifying_tips": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "reported_code_tp": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "box_14b_codes": {
+                    "type": "string",
+                    "maxLength": 256
+                  },
+                  "has_nonqualifying_occupation_tips": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [],
+                "additionalProperties": false,
+                "minProperties": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Upgrade required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Billing unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/w2_validate_trump_account_ta": {
+      "post": {
+        "operationId": "w2_validate_trump_account_ta",
+        "summary": "Check employer limits and ISO contribution date. (Free)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "box_12_ta": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "trump_account_employee_contrib": {
+                    "type": [
+                      "number",
+                      "string"
+                    ],
+                    "maxLength": 40
+                  },
+                  "trump_account_contrib_date": {
+                    "type": "string",
+                    "maxLength": 256
+                  }
+                },
+                "required": [
+                  "box_12_ta",
+                  "trump_account_contrib_date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Upgrade required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Billing unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/w2_preflight_single": {
+      "post": {
+        "operationId": "w2_preflight_single",
+        "summary": "Check one de-identified W-2. (Free)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "record": {
+                    "type": "object",
+                    "properties": {
+                      "box_1_wages": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_2_fed_withheld": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_3_ss_wages": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_4_ss_tax": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_5_medicare_wages": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_6_medicare_tax": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_7_ss_tips": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "total_hours": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "base_hourly_rate": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "straight_time_wages": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "nondiscretionary_bonus": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "discretionary_bonus": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "flsa_threshold_hours": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "state_only_daily_ot_hours": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "union_only_ot_hours": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "double_time_hours": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "gross_overtime_paid": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "ytd_prior_code_tt": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "is_flsa_exempt": {
+                        "type": "boolean"
+                      },
+                      "cash_tips": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "charged_tips": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "tip_pool_received": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "mandatory_service_charges": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "nonqualifying_tips": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_14b_codes": {
+                        "type": "string",
+                        "maxLength": 256
+                      },
+                      "has_nonqualifying_occupation_tips": {
+                        "type": "boolean"
+                      },
+                      "box_12_ta": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "trump_account_employee_contrib": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "trump_account_contrib_date": {
+                        "type": "string",
+                        "maxLength": 256
+                      },
+                      "box_12_tt": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_12_tp": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_12_w": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_12_d": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_12_dd": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_12_c": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_12_aa": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "employee_id": {
+                        "type": "string",
+                        "maxLength": 256
+                      },
+                      "box_12_other": {
+                        "type": "string",
+                        "maxLength": 256
+                      },
+                      "box_14a": {
+                        "type": "string",
+                        "maxLength": 256
+                      },
+                      "box_14b": {
+                        "type": "string",
+                        "maxLength": 256
+                      },
+                      "box_14": {
+                        "type": "string",
+                        "maxLength": 256
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false,
+                    "minProperties": 1
+                  },
+                  "filing_method": {
+                    "type": "string",
+                    "enum": [
+                      "paper",
+                      "online",
+                      "electronic"
+                    ]
+                  }
+                },
+                "required": [
+                  "record"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Upgrade required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Billing unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/w2_audit_batch_csv": {
+      "post": {
+        "operationId": "w2_audit_batch_csv",
+        "summary": "Audit inline payroll CSV with a header row. (Paid)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "csv_text": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "filing_method": {
+                    "type": "string",
+                    "enum": [
+                      "paper",
+                      "online",
+                      "electronic"
+                    ]
+                  }
+                },
+                "required": [
+                  "csv_text"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Upgrade required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Billing unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tools/w2_reconcile_w3_workpaper": {
+      "post": {
+        "operationId": "w2_reconcile_w3_workpaper",
+        "summary": "Compare W-2 totals against a W-3 transmittal and return variances. (Paid)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "records": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "box_1_wages": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "box_2_fed_withheld": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "box_3_ss_wages": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "box_4_ss_tax": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "box_5_medicare_wages": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "box_6_medicare_tax": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "box_7_ss_tips": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "total_hours": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "base_hourly_rate": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "straight_time_wages": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "nondiscretionary_bonus": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "discretionary_bonus": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "flsa_threshold_hours": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "state_only_daily_ot_hours": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "union_only_ot_hours": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "double_time_hours": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "gross_overtime_paid": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "ytd_prior_code_tt": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "is_flsa_exempt": {
+                          "type": "boolean"
+                        },
+                        "cash_tips": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "charged_tips": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "tip_pool_received": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "mandatory_service_charges": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "nonqualifying_tips": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "box_14b_codes": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "has_nonqualifying_occupation_tips": {
+                          "type": "boolean"
+                        },
+                        "box_12_ta": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "trump_account_employee_contrib": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "trump_account_contrib_date": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "box_12_tt": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "box_12_tp": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "box_12_w": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "box_12_d": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "box_12_dd": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "box_12_c": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "box_12_aa": {
+                          "type": [
+                            "number",
+                            "string"
+                          ],
+                          "maxLength": 40
+                        },
+                        "employee_id": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "box_12_other": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "box_14a": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "box_14b": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "box_14": {
+                          "type": "string",
+                          "maxLength": 256
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "minProperties": 1
+                    },
+                    "minItems": 1,
+                    "maxItems": 10000
+                  },
+                  "w3_transmittal": {
+                    "type": "object",
+                    "properties": {
+                      "box_1_wages": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_2_fed_withheld": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_3_ss_wages": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_4_ss_tax": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_5_medicare_wages": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_6_medicare_tax": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_7_ss_tips": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_12_tt_total": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_12_tp_total": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_12_ta_total": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_12a_deferred_comp": {
+                        "type": [
+                          "number",
+                          "string"
+                        ],
+                        "maxLength": 40
+                      },
+                      "box_c_w2_count": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [],
+                    "additionalProperties": false,
+                    "minProperties": 1
+                  },
+                  "filing_method": {
+                    "type": "string",
+                    "enum": [
+                      "paper",
+                      "online",
+                      "electronic"
+                    ]
+                  }
+                },
+                "required": [
+                  "records",
+                  "w3_transmittal"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Upgrade required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Billing unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "hitl_polar_one_time_url",
+                        "hitl_polar_meter_credits_url",
+                        "env_var_instructions",
+                        "autonomous_apify_mcp_url",
+                        "autonomous_x402_url"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "status": {
+                          "const": "upgrade_required"
+                        },
+                        "offline_mode": {
+                          "type": "boolean"
+                        },
+                        "reason_code": {
+                          "type": "string"
+                        },
+                        "preview": {
+                          "type": "object"
+                        },
+                        "offer": {
+                          "type": "object"
+                        },
+                        "hitl_polar_one_time_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "hitl_polar_meter_credits_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "env_var_instructions": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "autonomous_apify_mcp_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        },
+                        "autonomous_x402_url": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "format": "uri"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "const": "ok"
+                        },
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "status",
+                        "data"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "invalid_input",
+                            "billing_unavailable",
+                            "unknown_tool"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "status"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

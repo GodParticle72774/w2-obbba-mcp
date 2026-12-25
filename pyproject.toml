@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "w2-obbba-mcp"
+version = "1.0.1"
+requires-python = ">=3.10"
+license = "MIT"
+description = "TY 2026 W-2 and W-3 payroll preflight tools"
+readme = "README.md"
+dependencies = ["gp-agent-chassis>=1.0.1,<2", "w2-obbba-2026>=1.0.1,<2"]
+
+[project.scripts]
+w2-obbba-mcp = "w2_obbba_mcp:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+w2_obbba_mcp = ["*.json"]
